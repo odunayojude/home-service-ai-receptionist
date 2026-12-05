@@ -65,8 +65,8 @@ def save_lead(
 
 root_agent = Agent(
     name="home_service_agent",
-    model="gemini-3.8-flash",
-    description=(
+    model="gemini-3.5-flash-lite",
+  description=(
         "A home-service receptionist that collects customer details "
         "and saves confirmed repair leads."
     ),
