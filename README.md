@@ -48,4 +48,5 @@ Never commit API keys, environment files or real customer information.
 
 Jude | Aspiring AI Engineer
 
-GitHub: https://github.com/judeboyoftech
+GitHub: https://github.com/odunayojude
+
