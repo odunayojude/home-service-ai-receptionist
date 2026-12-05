@@ -1,7 +1,10 @@
 .env
 .venv/
+.venv-1/
 venv/
 __pycache__/
 *.pyc
 .adk/
 .vscode/
+leads.csv
+leads.csv.backup
