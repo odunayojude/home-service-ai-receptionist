@@ -1,56 +1,67 @@
-# AI Home-Service Receptionist
+# 🏠 AI Home Service Receptionist
 
-An AI-powered home-service receptionist built with Python, Google Agent Development Kit (ADK) and Gemini.
+An AI-powered virtual receptionist that helps home-service businesses handle customer enquiries, collect service requests, and capture qualified leads automatically.
 
-## Project Overview
+## 🚀 Live Demo
 
-This application helps home-service businesses handle customer enquiries, collect service requests and organise potential customer leads.
+[Try the AI Home Service Receptionist](https://home-service-ai-receptionist-gmqkmvdzbavgud4zcmfnzf.streamlit.app/)
 
-## Key Features
+## 🎯 Project Overview
+
+This project demonstrates how AI can help home-service businesses improve customer communication and lead collection.
+
+The AI receptionist interacts with customers, gathers essential job information, requests confirmation, and saves confirmed leads to a CSV file.
+
+## ✨ Key Features
 
 - AI-powered customer conversations
 - Customer name and contact collection
-- Home-service request identification
-- Service address collection
-- Preferred appointment date and time collection
-- Lead capture and CSV storage
-- Customer enquiry management
+- Service request identification
+- Address and preferred appointment time collection
+- Job description capture
+- Customer information confirmation before saving
+- Automatic lead storage in CSV
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Python
-- Google ADK
+- Google Agent Development Kit (ADK)
 - Google Gemini API
-- CSV
-- VS Code
+- Streamlit
+- CSV data storage
+- Git and GitHub
 
-## How It Works
+## ⚙️ How It Works
 
-1. A customer interacts with the AI receptionist.
-2. The agent identifies the customer's service needs.
-3. It collects relevant contact and appointment information.
-4. It confirms the collected information.
-5. The lead is saved for business follow-up.
+1. A customer opens the receptionist.
+2. The AI asks what home service they need.
+3. It collects the customer's contact and job details.
+4. It displays a summary for customer confirmation.
+5. Once confirmed, the lead is saved to CSV.
+6. The business can follow up to confirm an appointment.
 
-## Installation
+## 📸 Screenshots
 
-1. Clone this repository.
-2. Create and activate a Python virtual environment.
-3. Install the dependencies using `pip install -r requirements.txt`.
-4. Configure your Gemini API key in a local `.env` file.
-5. Run the application using the appropriate entry point.
+Screenshots of the live application will be added here.
 
-## Security
+## 💡 Business Use Cases
 
-Never commit API keys, environment files or real customer information.
+Designed for businesses such as:
 
-## Developer
+- Plumbing services
+- Electrical contractors
+- HVAC companies
+- Appliance repair businesses
+- Cleaning companies
+- Home maintenance providers
 
-Jude | Aspiring AI Engineer
+## 👨‍💻 Developer
 
-GitHub: https://github.com/odunayojude
+Built as an AI engineering portfolio project to demonstrate practical AI agents, workflow automation, and business-focused applications.
 
-## Live Demo Link
+## 📬 Contact
 
-home-service-ai-receptionist-gmqkmvdzbavgud4zcmfnzf
+Interested in implementing an AI receptionist or lead-capture system for your business?
+
+Connect with me through [GitHub](https://github.com/odunayojude).
 
