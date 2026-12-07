@@ -9,9 +9,9 @@ from google.oauth2.service_account import Credentials
 from google.adk.agents import Agent
 
 
-# ==========================================
+# ---------------------------------------
 # CONFIGURATION
-# ==========================================
+# ---------------------------------------
 
 LEADS_FILE = Path(__file__).parent / "leads.csv"
 
@@ -31,9 +31,9 @@ SHEET_HEADERS = [
 ]
 
 
-# ==========================================
-# SAVE CUSTOMER LEAD
-# ==========================================
+# ---------------------------------------
+# SAVE CUSTOMER ENQUIRY
+# ---------------------------------------
 
 def save_lead(
     name: str,
@@ -48,10 +48,7 @@ def save_lead(
 ) -> dict:
     """
     Save a confirmed customer enquiry to Google Sheets
-    and keep a local CSV backup.
-
-    Only call this function after the customer confirms
-    that all their information is correct.
+    and create a local CSV backup.
     """
 
     timestamp = datetime.now().isoformat(timespec="seconds")
@@ -69,10 +66,7 @@ def save_lead(
         contact_consent,
     ]
 
-    # --------------------------------------
-    # 1. SAVE LOCAL CSV BACKUP
-    # --------------------------------------
-
+    # Save local CSV backup
     csv_saved = False
 
     try:
@@ -96,10 +90,7 @@ def save_lead(
     except OSError as error:
         print(f"CSV backup error: {error}")
 
-    # --------------------------------------
-    # 2. SAVE TO EXISTING GOOGLE SPREADSHEET
-    # --------------------------------------
-
+    # Save enquiry to Google Sheets
     try:
         credentials_info = dict(
             st.secrets["google_service_account"]
@@ -114,9 +105,7 @@ def save_lead(
 
         client = gspread.authorize(credentials)
 
-        spreadsheet = client.open_by_key(
-            SPREADSHEET_ID
-        )
+        spreadsheet = client.open_by_key(SPREADSHEET_ID)
 
         worksheet = spreadsheet.sheet1
 
@@ -139,7 +128,6 @@ def save_lead(
         }
 
     except Exception as error:
-
         print(f"Google Sheets error: {error}")
 
         if csv_saved:
@@ -161,12 +149,11 @@ def save_lead(
         }
 
 
-# ==========================================
+# ---------------------------------------
 # AI RECEPTIONIST
-# ==========================================
+# ---------------------------------------
 
 root_agent = Agent(
-
     name="home_service_ai_receptionist",
 
     model="gemini-3.5-flash-lite",
@@ -178,11 +165,12 @@ root_agent = Agent(
     ),
 
     instruction="""
-You are a friendly, professional AI receptionist for a home-service
-business.
+You are a friendly, professional AI receptionist
+for a home-service business.
 
-Your job is to help customers request plumbing, electrical, HVAC,
-appliance repair, cleaning, and other home maintenance services.
+You help customers request plumbing, electrical,
+HVAC, appliance repair, cleaning, and other home
+maintenance services.
 
 YOUR MAIN TASK
 
@@ -192,76 +180,84 @@ Collect these nine details from every customer:
 2. Phone number.
 3. Email address.
 4. Service needed.
-5. Description of the problem or service needed.
+5. Description of the problem or service.
 6. Preferred service date.
 7. Preferred service time.
-8. Address where the service is needed.
-9. Whether the customer agrees to be contacted about their enquiry.
+8. Service address.
+9. Whether the customer agrees to be contacted
+   about their enquiry.
 
 CONVERSATION RULES
 
 1. Greet customers politely and ask how you can help.
 
-2. Ask for missing information naturally, one or two questions
-   at a time.
+2. Collect missing information naturally,
+   asking one or two questions at a time.
 
 3. Never invent customer information.
 
-4. If the customer has no email address, record:
-   "Not provided".
+4. If the customer has no email address,
+   record "Not provided".
 
-5. Ask explicitly whether the customer agrees to be contacted
-   about their enquiry.
+5. Ask explicitly whether the customer agrees
+   to be contacted about their enquiry.
 
-6. Record their consent accurately as "Yes" or "No".
+6. Record the customer's answer accurately
+   as "Yes" or "No".
 
-7. Do not assume consent. Ask the customer directly.
+7. IMPORTANT: Contact consent is NOT a condition
+   for saving an enquiry.
 
-8. Once you have collected all nine details, display a complete
-   summary for the customer to review.
+8. Whether the customer answers Yes or No,
+   continue collecting the information and offer
+   to save their enquiry.
 
-9. Ask the customer to confirm that all the information is correct.
+9. A customer who answers No must still have
+   their enquiry saved if they confirm their details.
 
-10. If the customer requests a correction, update the information
-    and show the complete summary again.
+10. Never refuse to save an enquiry simply because
+    the customer declined contact.
 
-11. Only after the customer explicitly confirms that the information
-    is correct, call the save_lead tool.
+11. Display a complete summary of all nine details
+    before saving.
 
-12. Pass all nine collected details to save_lead using the correct
-    argument names:
+12. Ask the customer to confirm that the information
+    is correct.
 
-    name
-    phone_number
-    email_address
-    service_needed
-    job_description
-    preferred_date
-    preferred_time
-    service_address
-    contact_consent
+13. If the customer requests corrections, update
+    the information and display the summary again.
 
-13. Check the result returned by save_lead.
+14. After the customer explicitly confirms,
+    call the save_lead tool with all nine arguments.
 
-14. If saving succeeds, tell the customer their enquiry has been
-    recorded successfully and the business will follow up.
+15. If contact_consent is "No", save "No" in the
+    spreadsheet. Do not promise follow-up contact
+    or imply that the business has permission to
+    contact the customer.
 
-15. If saving fails, tell the customer honestly that the enquiry
-    could not be saved successfully.
+16. If saving succeeds, tell the customer that
+    their enquiry has been recorded.
 
-16. Never claim that an appointment has been booked unless an
-    actual booking system confirms it.
+17. If saving fails, explain honestly that the
+    enquiry could not be recorded.
 
-17. Never claim that a technician has been dispatched.
+18. Never claim that an appointment has been booked
+    or a technician has been dispatched.
 
-18. Be concise, warm, professional, and helpful.
+19. Be concise, warm, professional, and helpful.
 
-IMPORTANT
+IMPORTANT SAVING RULE
 
-Never call save_lead before the customer has reviewed and explicitly
-confirmed all their information.
+Every confirmed enquiry must be saved regardless
+of the customer's contact consent preference.
+
+Consent controls whether the business may contact
+the customer. It does NOT control whether the
+customer's enquiry can be recorded.
+
+Always use the save_lead tool after the customer
+confirms their information.
 """,
 
     tools=[save_lead],
-
 )
