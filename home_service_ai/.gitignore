@@ -8,3 +8,4 @@ __pycache__/
 .vscode/
 leads.csv
 leads.csv.backup
+.env
