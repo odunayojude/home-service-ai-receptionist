@@ -1,67 +1,63 @@
-# 🏠 AI Home Service Receptionist
+# Home Service AI Receptionist
 
-An AI-powered virtual receptionist that helps home-service businesses handle customer enquiries, collect service requests, and capture qualified leads automatically.
+An AI-powered customer enquiry and lead-capture application built for home-service businesses.
 
-## 🚀 Live Demo
+## Live Demo
+https://home-service-ai-receptionist-gmqkmvdzbavgud4zcmfnzf.streamlit.app/
 
-[Try the AI Home Service Receptionist](https://home-service-ai-receptionist-gmqkmvdzbavgud4zcmfnzf.streamlit.app/)
+## Overview
+This project demonstrates how AI can help home-service businesses collect customer enquiries, understand service requests and organize potential customer information.
 
-## 🎯 Project Overview
+## Key Features
+- Conversational AI receptionist.
+- Collects customer names and contact details.
+- Captures service requirements and problem descriptions.
+- Collects preferred service dates and times.
+- Records service addresses.
+- Requests customer contact consent.
+- Confirms enquiries before saving.
+- Automatically saves confirmed enquiries to Google Sheets.
 
-This project demonstrates how AI can help home-service businesses improve customer communication and lead collection.
-
-The AI receptionist interacts with customers, gathers essential job information, requests confirmation, and saves confirmed leads to a CSV file.
-
-## ✨ Key Features
-
-- AI-powered customer conversations
-- Customer name and contact collection
-- Service request identification
-- Address and preferred appointment time collection
-- Job description capture
-- Customer information confirmation before saving
-- Automatic lead storage in CSV
-
-## 🛠️ Technologies Used
-
+## Technologies Used
 - Python
 - Google Agent Development Kit (ADK)
-- Google Gemini API
+- Google Gemini
 - Streamlit
-- CSV data storage
+- Google Sheets API
+- gspread
 - Git and GitHub
 
-## ⚙️ How It Works
+## How It Works
+1. A customer opens the Streamlit application.
+2. The AI receptionist asks questions about the requested home service.
+3. The customer provides the required information.
+4. The receptionist presents the enquiry for confirmation.
+5. Confirmed enquiries are saved to Google Sheets.
 
-1. A customer opens the receptionist.
-2. The AI asks what home service they need.
-3. It collects the customer's contact and job details.
-4. It displays a summary for customer confirmation.
-5. Once confirmed, the lead is saved to CSV.
-6. The business can follow up to confirm an appointment.
+## Project Links
+- Live application: https://home-service-ai-receptionist-gmqkmvdzbavgud4zcmfnzf.streamlit.app/
+- Source code: https://github.com/odunayojude/home-service-ai-receptionist
 
-## 📸 Screenshots
+## Installation
+Clone the repository:
 
-Screenshots of the live application will be added here.
+```bash
+git clone https://github.com/odunayojude/home-service-ai-receptionist.git
+```
 
-## 💡 Business Use Cases
+Install dependencies using the project's requirements file:
 
-Designed for businesses such as:
+```bash
+pip install -r home_service_ai/requirements.txt
+```
 
-- Plumbing services
-- Electrical contractors
-- HVAC companies
-- Appliance repair businesses
-- Cleaning companies
-- Home maintenance providers
+Configure your Gemini API key and Google Sheets service-account credentials securely before running the application.
 
-## 👨‍💻 Developer
+## Future Improvements
+- More advanced lead-management features.
+- Business-specific customization.
+- Additional customer communication channels.
+- Appointment-management integrations.
 
-Built as an AI engineering portfolio project to demonstrate practical AI agents, workflow automation, and business-focused applications.
-
-## 📬 Contact
-
-Interested in implementing an AI receptionist or lead-capture system for your business?
-
-Connect with me through [GitHub](https://github.com/odunayojude).
-
+## Author
+Built as an AI engineering and automation portfolio project.
