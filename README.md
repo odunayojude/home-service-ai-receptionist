@@ -68,4 +68,4 @@ The diagram below illustrates how the customer,
 Streamlit interface, Google ADK, Gemini and
 Google Sheets work together.
 
-![Welcome Screen](screenshots/welcome.png)
+![home service ai receptionist](architecture.drawio.png)
