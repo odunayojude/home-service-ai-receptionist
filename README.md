@@ -69,17 +69,3 @@ Streamlit interface, Google ADK, Gemini and
 Google Sheets work together.
 
 ![Welcome Screen](screenshots/welcome.png)
-
-## Project Screenshots
-
-### Welcome Screen
-![AI Receptionist Welcome Screen](screenshots/welcome.png)
-
-### Customer Conversation
-![Customer Conversation](screenshots/conversation.png)
-
-### Google Sheets Integration
-![Google Sheets Lead Storage](screenshots/google-sheets.png)
-
-### System Architecture
-![System Architecture](screenshots/architecture.png)
