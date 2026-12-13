@@ -61,3 +61,11 @@ Configure your Gemini API key and Google Sheets service-account credentials secu
 
 ## Author
 Built as an AI engineering and automation portfolio project.
+
+## System Architecture
+
+The diagram below illustrates how the customer,
+Streamlit interface, Google ADK, Gemini and
+Google Sheets work together.
+
+![Home Service AI Architecture](architecture.drawio)
